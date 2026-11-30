@@ -50,6 +50,7 @@ participantForm.addEventListener("submit",event=>{
   event.preventDefault();
   const data = new FormData(participantForm);
   participant = {
+    matricula:String(data.get("matricula")).trim(),
     fullName:String(data.get("fullName")).trim(),
     email:String(data.get("email")).trim(),
     career:String(data.get("career")).trim(),
