@@ -1,5 +1,5 @@
 // Pega aquí la URL de implementación de Google Apps Script cuando configures la hoja.
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU-Qf1eOLPSBuNiahPSM2pXBNWtLVuf3YuRGhvXMt1NFBRddRHqWde-GzoDVBm1XaP/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1iKeRX0niRnFD5XBsQFr-h2cR11XAM4QUvl6YgrfZTRty33UNRIzo2iP0cNXnDNBYmw/exec";
 
 const questions = [
   "Soy el alma de la fiesta.",
