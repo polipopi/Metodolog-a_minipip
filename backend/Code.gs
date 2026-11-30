@@ -1,5 +1,5 @@
-const SPREADSHEET_ID = "1-9r2SOLgziXshZJySNE84-OmT3jM1wE7dCLknLKyYYE";
-const SHEET_ID = 0; // Primera pestaña de la hoja nueva: "Respuestas"
+const SPREADSHEET_ID = "1RNyv1MoT7J1AhHEMQi12zdcIIaonaNv94Z-uGG5A-04";
+const SHEET_ID = 1564595546; // Primera pestaña de la hoja nueva: "Respuestas"
 
 function doPost(e) {
   try {
@@ -14,8 +14,7 @@ function doPost(e) {
     ];
 
     const defaultHeaders = [
-      "Fecha de registro", "Código participante", "Matrícula",
-      "Nombre completo", "Correo institucional", "Carrera", "Estado de ánimo",
+      "Fecha de registro", "Código participante", "Matrícula", "Nombre completo", "Correo institucional", "Carrera", "Estado de ánimo",
       ...Array.from({length:20}, (_, i) => "Pregunta " + (i + 1)),
       ...scoreNames
     ];
