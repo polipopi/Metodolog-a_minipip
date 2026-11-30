@@ -12,14 +12,14 @@ function doPost(e) {
       "Intelecto / Imaginación"
     ];
     const headers = [
-      "Fecha de registro","Código participante","Nombre completo",
+      "Fecha de registro","Código participante","Matrícula","Nombre completo",
       "Correo institucional","Carrera","Estado de ánimo",
       ...Array.from({length:20},(_,i)=>"Pregunta "+(i+1)),
       ...scoreNames
     ];
     if (sheet.getLastRow() === 0) sheet.appendRow(headers);
     const row = [
-      new Date(), data.participantCode, data.fullName, data.email,
+      new Date(), data.participantCode, data.matricula, data.fullName, data.email,
       data.career, data.mood,
       ...Array.from({length:20},(_,i)=>data.answers[String(i+1)] ?? ""),
       ...scoreNames.map(name=>data.scores[name] ?? "")
