@@ -1,4 +1,5 @@
-const SHEET_NAME = "Respuestas Mini-IPIP";
+const SPREADSHEET_ID = "1RNyv1MoT7J1AhHEMQi12zdcIIaonaNv94Z-uGG5A-04";
+const SHEET_ID = 1564595546;
 
 function doPost(e) {
   try {
@@ -11,20 +12,48 @@ function doPost(e) {
       "Neuroticismo",
       "Intelecto / Imaginación"
     ];
-    const headers = [
-      "Fecha de registro","Código participante","Matrícula","Nombre completo",
-      "Correo institucional","Carrera","Estado de ánimo",
-      ...Array.from({length:20},(_,i)=>"Pregunta "+(i+1)),
+
+    const defaultHeaders = [
+      "Fecha de registro", "Código participante", "Nombre completo",
+      "Correo institucional", "Carrera", "Estado de ánimo",
+      ...Array.from({length:20}, (_, i) => "Pregunta " + (i + 1)),
       ...scoreNames
     ];
-    if (sheet.getLastRow() === 0) sheet.appendRow(headers);
-    const row = [
-      new Date(), data.participantCode, data.matricula, data.fullName, data.email,
-      data.career, data.mood,
-      ...Array.from({length:20},(_,i)=>data.answers[String(i+1)] ?? ""),
-      ...scoreNames.map(name=>data.scores[name] ?? "")
-    ];
+
+    // Conserva las columnas y los registros que ya existen en la hoja.
+    let headers = [];
+    if (sheet.getLastRow() === 0) {
+      headers = defaultHeaders.slice();
+      sheet.appendRow(headers);
+    } else {
+      headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+        .map(value => String(value).trim());
+      if (!headers.includes("Matrícula")) {
+        headers.push("Matrícula");
+        sheet.getRange(1, headers.length).setValue("Matrícula");
+      }
+    }
+
+    const values = {
+      "Fecha de registro": new Date(),
+      "Código participante": data.participantCode,
+      "Matrícula": data.matricula,
+      "Nombre completo": data.fullName,
+      "Correo institucional": data.email,
+      "Carrera": data.career,
+      "Estado de ánimo": data.mood
+    };
+
+    for (let i = 1; i <= 20; i++) {
+      values["Pregunta " + i] = data.answers[String(i)] ?? "";
+    }
+    scoreNames.forEach(name => {
+      values[name] = data.scores[name] ?? "";
+    });
+
+    const row = headers.map(header => values[header] ?? "");
     sheet.appendRow(row);
+
     return ContentService.createTextOutput(JSON.stringify({ok:true}))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (error) {
@@ -34,11 +63,10 @@ function doPost(e) {
 }
 
 function getSheet_() {
-  const properties = PropertiesService.getScriptProperties();
-  const spreadsheetId = properties.getProperty("SPREADSHEET_ID");
-  if (!spreadsheetId) throw new Error("Configura SPREADSHEET_ID en las propiedades del proyecto.");
-  const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
-  let sheet = spreadsheet.getSheetByName(SHEET_NAME);
-  if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = spreadsheet.getSheetById(SHEET_ID);
+  if (!sheet) {
+    throw new Error("No se encontró la pestaña indicada en la hoja de cálculo.");
+  }
   return sheet;
 }
